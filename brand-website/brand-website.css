@@ -5,7 +5,7 @@
 .head h2 em{font-style:normal;color:var(--cobalt)}
 
 /* 실제 화면 캡처 — 잉크 선 한 줄로 두른 도판 */
-.shot{margin:0;border:1px solid var(--rule);background:#fff;line-height:0}
+.shot{margin:0;border:1px solid var(--rule);background:#fff}
 .shot img{display:block;width:100%;height:auto}
 .shot-mobile{max-width:190px;margin-top:clamp(20px,3vw,28px)}
 

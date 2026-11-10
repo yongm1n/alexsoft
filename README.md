@@ -36,7 +36,7 @@ python3 -m http.server 8074 --bind 127.0.0.1
 - `부산·거제 한눈`(`/work/#cities-in-view`): 부산과 거제의 지형, 흩어진 공공 통계와 사진을 한곳에 모아 살펴볼 수 있도록 만든 비영리 토이 프로젝트를 소개한다. 부산(`/busan-in-view/`)은 16개 구·군 통계·기록사진 651장, 거제(`/geoje-in-view/`)는 18개 면·동 통계·기록사진 763장·실제 Landsat 위성사진 24장과 근로소득·상권·장기요양 자료를 다룬다. 자료별 출처·기준 시점·이용조건을 표시하며 확인되지 않은 값은 추정하지 않는다. 홈 `#products`·`/work/#cities-in-view`·`/en/#products`에서 한 항목으로 묶고, 각 서비스와 출처 안내 페이지는 별도로 연결한다. 기존 `/work/#busan-in-view`·`/work/#geoje-in-view`는 묶음 안의 해당 도시로 연결한다. 화면은 실제 서비스 캡처 `assets/work/busan-map.jpg`·`assets/work/geoje-map.jpg`(1440×1000).
 - `/busan-in-view/about/`: JavaScript 없이 읽을 수 있는 서비스 소개·자료 출처·이용 기준. 부산 원본의 `public/about/index.html`을 Pages 빌드에 포함한 산출물이며, 수정할 때는 부산 원본과 함께 맞춘다. 앱과 안내 페이지의 정식 주소·구조화 데이터, 루트 `sitemap.xml`·`llms.txt`도 동기화한다.
 - `/geoje-in-view/about/`: JavaScript 없이 읽을 수 있는 자료 출처·이용 기준. 거제 원본 저장소의 `npm run build:pages` 정적 산출물을 `/geoje-in-view/`에 반영한다. 수정 시 원본과 산출물을 함께 맞추고 정식 주소·구조화 데이터·`sitemap.xml`·`llms.txt`를 동기화한다. 수집용 원자료·비공개 검증 파일은 공개 사이트에 복사하지 않는다.
-- `The Grace`: 실제 공개 사이트 및 프로젝트 README의 시네마틱 스크롤/에디션 전환 구조
+- `The Grace`(`/work/#the-grace`, `/brand-website/#case`, 영어 대응 페이지): 부산 해운대 더 그레이스 시니어 주간보호센터의 브랜드 사이트. 센터 소개·프로그램·이용 안내, 사랑반·행복반 교실을 포함한 실제 시설 사진, 모바일 메뉴·전화 상담·길찾기를 소개한다. 2026-11-10 공개 홈·시설·이용 안내·사이트맵·공유 이미지를 원본 `06ebb4a125ed171d9afee91b955ebe78dc5b7390`과 대조해 일치를 확인했다. 이후 사용자가 전달한 히어로 촬영 배지 제거를 로컬 화면에서 캡처했다. 캡처 당시에는 미커밋·미배포였으며, 최종 확인 시 원본 담당 세션의 `e3d0a57` 커밋과 2026-11-10 15:38 KST 공개 홈에 같은 변경이 반영되어 캡처 원본 HTML과 일치했다. 시설 캡처는 같은 날 확인한 공개 화면이다. 검색 관련 설명은 메타데이터·구조화 데이터·사이트맵 정비 범위이며 순위·트래픽 성과를 뜻하지 않는다. 원본 저장소는 읽기 전용으로 참고하며 미추적 사진·출처 JSON·보정 작업 파일은 가져오지 않는다.
 - `CareFlow`: SQLite에서 확인한 82개 도메인 테이블과 장기요양 화면 분석 기록
 
 ## 출시 전 확인
@@ -51,7 +51,8 @@ python3 -m http.server 8074 --bind 127.0.0.1
 - `assets/brand/alexsoft-signature-hero.webp`: ALEXSOFT의 공식 대표 비주얼 웹 최적화본
 - 대표 비주얼 고해상도 원본: 저장소 외부(운영 문서 폴더 `40-브랜드-원본/`)에 보관, 저장소 미추적
 - `assets/logo-mark.svg`: AI 콘셉트를 16px까지 선명하게 작동하도록 재구성한 벡터 로고
-- `assets/grace-site.webp`: 더 그레이스 공개 사이트의 실제 화면
+- `assets/grace-site.webp`(1400×834)·`assets/grace-site-mobile.webp`(390×844): 2026-11-10 더 그레이스 로컬 최신 화면 캡처를 WebP로 변환. 히어로 촬영 배지를 제거한 수정본이며, 캡처 후 `e3d0a57` 공개 홈과 원본 HTML의 일치를 확인했다. 참조의 `?v=20261110`은 이전 캡처 캐시 갱신용이다.
+- `assets/grace-facilities-20261110.webp`(1400×1000): 같은 날 공개 `https://gracedaycare.co.kr/facilities.html`에서 캡처한 시설 둘러보기. 캡처·해시 대조·검토 근거는 비공개 `.private/qa-grace-20261110/`에 둔다.
 - `assets/work/cascade-*.webp`, `assets/work/mokpyo-*.webp`, `assets/work/bridge-*.webp`: 자체 제품 화면(`/work/`와 홈 `#products`에서 사용)
 - `insights/index.html`: 글 목록. 새 글은 `article.post` 블록을 복사해 목록 맨 앞에 넣고(최신이 위), JSON-LD `ItemList`·`sitemap.xml`·`llms.txt`를 함께 갱신한다. 홈 `#insights`는 글과 무관한 고정 소개라 글이 늘어도 고치지 않는다.
 - `insights/<slug>/`: 글 한 편. 교육자료 005의 `index.html`·`slides.html`은 articles 원고의 공개 HTML에서 `python3 .private/import_insight.py <materials 폴더> <slug> --no 005 --published YYYY-MM-DD [--modified YYYY-MM-DD]`로 만든다. 스크립트는 원본 본문·스타일·스크립트·이미지를 그대로 두고 사이트 헤더·푸터·정식 주소·OG·JSON-LD·파비콘을 넣는다. `--title`·`--dek`으로 승인된 사이트용 제목·도입 요약을 지정할 수 있다. 재가져오기 후 원문·함께 읽기 링크도 유지한다. 005의 승인 제목은 **ChatGPT로 하루 만에 홍보용 웹사이트 만들고 무료로 운영하기**, 요약은 **작은 가게의 첫 홈페이지를 직접 만들고, GitHub Pages 기본 주소로 별도 호스팅 비용 없이 운영하는 과정을 담았습니다.** 목록 카드 `cover.webp`와 공유 이미지 `og.jpg`는 기존 파일을 사용한다.
