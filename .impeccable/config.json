@@ -4,18 +4,6 @@
     "ignoreFiles": [],
     "ignoreValues": [
       {
-        "rule": "cream-palette",
-        "value": "*",
-        "files": [
-          "diagnosis/index.html",
-          "en/diagnosis/index.html",
-          "en/index.html",
-          "index.html"
-        ],
-        "createdAt": "2027-01-01T10:27:58.355Z",
-        "reason": "Codex review: the established ALEXSOFT ink system in assets/ink.css pairs #FAF8F4 paper with #17191D ink, the nib logo and the signature fountain-pen photograph. Both locales render the same paper color."
-      },
-      {
         "rule": "cramped-padding",
         "value": "*",
         "files": [
@@ -24,6 +12,18 @@
         ],
         "createdAt": "2027-01-01T10:27:58.371Z",
         "reason": "Codex review: the FAQ summary supplies the 16px vertical inset inside the first details row. In Korean and English at 320, 390 and 1440px the text starts 18px below the top rule in both open and closed states."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "alexsoft.co.kr/index.html",
+          "diagnosis/index.html",
+          "en/diagnosis/index.html",
+          "en/index.html"
+        ],
+        "createdAt": "2027-01-01T10:31:54.961Z",
+        "reason": "Codex review: the ALEXSOFT ink system pairs #FAF8F4 paper with #17191D ink, the nib logo and the fountain-pen photograph. Qualifying the root page prevents a basename match on every index.html."
       }
     ]
   }
