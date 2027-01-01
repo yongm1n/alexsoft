@@ -185,9 +185,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="/assets/ink.css?v=bilingual-1">
+  <link rel="stylesheet" href="/assets/ink.css?v=20270101">
   <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
-  <link rel="stylesheet" href="/healthcare/healthcare.css?v=20260910-i-4">
+  <link rel="stylesheet" href="/healthcare/healthcare.css?v=20270101">
   <noscript><style>.ink .draw{stroke-dashoffset:0;animation:none}</style></noscript>
   <link rel="canonical" href="https://alexsoft.co.kr/healthcare/">
   <link rel="alternate" hreflang="ko" href="https://alexsoft.co.kr/healthcare/">
@@ -283,8 +283,13 @@
             <path class="l d draw late" d="M1045 248 V286 H155 V204"/>
             <text class="s" x="600" y="308" text-anchor="middle">연동 결과와 오류는 담당자 화면과 운영 절차로 되돌아옵니다</text>
           </svg>
+          <ol class="ink-flow" role="list" aria-label="의료 제품과 병원 시스템 연결">
+            <li><strong>의료 SaaS와 디지털헬스 제품</strong><span>진료 흐름에 맞춰 API와 메시지로 데이터를 주고받습니다.</span></li>
+            <li><strong>연동 계층</strong><span>HL7 FHIR와 코드 체계에 맞게 데이터를 변환합니다. 의료법과 인증·개인정보 요건에 맞춰 접근 권한, 감사와 재처리를 관리합니다.</span></li>
+            <li><strong>EMR과 병원 시스템</strong><span>EMR은 진료·처방·기록을, 병원 시스템은 예약·원무·청구를 담당합니다.</span></li>
+            <li><strong>처리 결과 확인</strong><span>담당자가 화면에서 결과와 오류를 확인하고 운영 절차에 따라 처리합니다.</span></li>
+          </ol>
         </div>
-        <p class="scroll-hint">← 옆으로 밀어 전체 구조를 볼 수 있습니다 →</p>
 
         <div class="steps cols-3">
           <div data-reveal><h3>EMR·병원 시스템 연동 설계</h3><p>진료 흐름과 기존 인터페이스를 기준으로 API, 메시지, 동기화와 장애 경계를 정합니다.</p></div>
@@ -379,12 +384,18 @@
           </div>
           <label><span>이메일 <em>필수</em></span><input type="email" name="entry.2008957627" autocomplete="email" required placeholder="reply@example.com"></label>
           <label><span>현재 시스템·연동 대상</span><input type="text" name="entry.536924147" placeholder="예: 의료 SaaS · 의원급 EMR"></label>
-          <label><span>현재 검토 중인 범위와 제약 <em>필수</em></span><textarea name="entry.1400718553" required rows="6" data-message placeholder="제품의 목적, 연동 대상, 인증·개인정보 요건과 현재 막힌 지점을 편하게 적어주세요."></textarea></label>
+          <div class="inquiry-field">
+            <label for="inquiry-message"><span>현재 검토 중인 범위와 제약 <em>필수</em></span></label>
+            <p class="form-hint" id="patient-privacy">환자 이름, 진료기록 등 개인을 식별할 수 있는 정보는 적지 마세요.</p>
+            <textarea id="inquiry-message" aria-describedby="patient-privacy" name="entry.1400718553" required rows="6" data-message placeholder="제품의 목적, 연동 대상, 인증·개인정보 요건과 현재 막힌 지점을 편하게 적어주세요."></textarea>
+          </div>
           <label><span>희망 시기</span><select name="entry.1009207624"><option value="미정">아직 미정</option><option value="1개월 이내">1개월 이내</option><option value="1~3개월">1~3개월</option><option value="3개월 이후">3개월 이후</option></select></label>
-          <button type="submit"><span>연동 범위 확인 요청</span><i aria-hidden="true">↗</i></button>
-          <p class="form-note" data-form-status aria-live="polite">입력 내용은 상담 확인을 위해 알렉스소프트(ALEXSOFT)의 Google Forms로 전송됩니다.</p>
+          <p class="form-note" id="inquiry-destination">상담을 위해 입력하신 내용을 알렉스소프트의 Google Forms로 보냅니다.</p>
+          <noscript><p class="form-note">이 페이지에서는 접수 여부를 확인할 수 없습니다. 확인이 필요하면 위 이메일이나 전화로 연락해 주세요.</p></noscript>
+          <button type="submit" aria-describedby="inquiry-destination"><span>연동 범위 확인 요청</span><i aria-hidden="true">↗</i></button>
         </form>
-        <iframe class="visually-hidden" name="healthcare-google-form-response" title="문의 전송 결과" data-google-form-target></iframe>
+        <p class="form-status" role="status" data-form-status aria-live="polite" aria-atomic="true"></p>
+        <iframe class="visually-hidden" tabindex="-1" aria-hidden="true" name="healthcare-google-form-response" title="문의 전송 결과" data-google-form-target></iframe>
       </div>
     </section>
   </main>
@@ -397,6 +408,6 @@
       <p class="biz" data-nosnippet>상호 알렉스소프트(ALEXSOFT) · 대표 이용민 · 사업자등록번호 212-64-01036 · 사업장 부산광역시 수영구 광안해변로15번길 10 · © <span data-year>2026</span> ALEXSOFT</p>
     </div>
   </footer>
-  <script src="/healthcare/healthcare.js?v=20260921-f-1" defer></script>
+  <script src="/assets/inquiry.js?v=20270101" defer></script>
 </body>
 </html>

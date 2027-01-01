@@ -3,6 +3,8 @@
 
 # Local private business notes
 .private/
+# Design review snapshots contain local file and preview URLs.
+/.impeccable/critique/
 
 # Private project design and review prototypes must stay outside this repository.
 /grace-together/

@@ -11,3 +11,8 @@
 
 /* 폼 필수 표시 */
 .form em{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--cobalt)}
+
+#inquiry .head{margin-bottom:24px}
+.inquiry-contact{gap:10px 24px;margin-bottom:28px}
+.inquiry-contact .mono{flex-basis:100%}
+.inquiry-selection:not(:empty){font-size:15px;line-height:1.7;color:var(--cobalt);margin-bottom:18px;max-width:58ch}

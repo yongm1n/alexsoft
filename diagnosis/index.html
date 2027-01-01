@@ -243,9 +243,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="/assets/ink.css?v=bilingual-1">
+  <link rel="stylesheet" href="/assets/ink.css?v=20270101">
   <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
-  <link rel="stylesheet" href="/diagnosis/diagnosis.css?v=20260910-i-4">
+  <link rel="stylesheet" href="/diagnosis/diagnosis.css?v=20270101">
   <noscript><style>.ink .draw{stroke-dashoffset:0;animation:none}</style></noscript>
   <link rel="canonical" href="https://alexsoft.co.kr/diagnosis/">
   <link rel="alternate" hreflang="ko" href="https://alexsoft.co.kr/diagnosis/">
@@ -424,8 +424,14 @@
             <text class="m" x="1000" y="88" text-anchor="middle">마일스톤 · 동시 2건</text>
             <text class="t" x="1000" y="160" text-anchor="middle">설계 기반 개발</text>
           </svg>
+          <ol class="ink-flow" role="list" aria-label="진행 순서와 계약 조건">
+            <li><strong>적합성 확인</strong><span>20분 무료 상담</span></li>
+            <li><strong>아키텍처 진단</strong><span>반나절에서 하루, 선불</span></li>
+            <li><strong>설계·기술 실사</strong><span>2~6주, 착수금 50%</span></li>
+            <li><strong>설계 기반 개발</strong><span>마일스톤별로 진행하며 동시 진행은 최대 2건입니다.</span></li>
+            <li><strong>월 자문</strong><span>개발 후 필요할 때 선택합니다.</span></li>
+          </ol>
         </div>
-        <p class="scroll-hint">← 옆으로 밀어 전체 흐름을 볼 수 있습니다 →</p>
 
         <dl class="facts wide" style="margin-top:clamp(30px,4vw,48px)">
           <div><dt>BEFORE START</dt><dd>20분 적합성 확인<small>풀려는 문제와 걸려 있는 제약을 듣고 서로 맞는 일인지 판단합니다. 문서는 남기지 않습니다.</small></dd></div>
@@ -508,17 +514,19 @@
         <div class="head">
           <div>
             <div class="nib" aria-hidden="true"><svg viewBox="0 0 64 64"><path fill="#2456E4" fill-rule="evenodd" d="M32 7 59 56H5L32 7Zm0 19L22.5 42l6.6 4.8V56h5.8v-9.2l6.6-4.8L32 26Z"/></svg><span>적합성 확인</span></div>
-            <h2 id="inquiry-title">서로 맞는 일인지 먼저 확인하겠습니다.</h2>
+            <h2 id="inquiry-title" data-app-copy="어떤 앱을 만들고 싶으신가요?">서로 맞는 일인지 먼저 확인하겠습니다.</h2>
           </div>
           <div>
-            <p class="head-note">검토 중인 시스템과 걸려 있는 제약을 이야기할 시간을 예약하거나, 아래 양식으로 내용을 먼저 보내주세요.</p>
-            <div class="links" style="margin-top:6px"><a href="tel:+821065480292">전화 010-6548-0292 <span>→</span></a><a class="quiet" href="mailto:contact@alexsoft.co.kr">contact@alexsoft.co.kr <span>→</span></a></div>
+            <p class="head-note" data-app-copy="앱을 사용할 사람과 해결하고 싶은 문제를 알려 주세요. 아래 양식을 작성하거나 20분 상담을 예약하실 수 있습니다.">검토 중인 시스템과 걸려 있는 제약을 이야기할 시간을 예약하거나, 아래 양식으로 내용을 먼저 보내주세요.</p>
           </div>
         </div>
-        <div class="links" style="margin-bottom:24px">
+        <div class="links inquiry-contact">
           <a class="solid" href="https://cal.com/alexsoft-hq/consultation" target="_blank" rel="noopener noreferrer">20분 상담 예약 <span aria-hidden="true">↗</span><span class="visually-hidden">(새 탭에서 열림)</span></a>
-          <p class="mono">20분 · Cal Video · 예약 시간은 선택한 시간대를 기준으로 표시됩니다.</p>
+          <a href="tel:+821065480292">전화 010-6548-0292 <span>→</span></a>
+          <a class="quiet" href="mailto:contact@alexsoft.co.kr">contact@alexsoft.co.kr <span>→</span></a>
+          <p class="mono">Cal Video로 진행하며, 시간은 선택한 시간대에 맞춰 표시됩니다.</p>
         </div>
+        <p class="inquiry-selection" data-app-copy="문의 단계는 ‘설계 기반 개발’로 선택해 두었습니다. 아래에서 변경할 수 있습니다."></p>
         <form
           class="form"
           action="https://docs.google.com/forms/d/e/1FAIpQLSe3Y0R4OwMIEWCu8aX6Z8y9aF-iMvkKao9TI9S7A7cdhCYvow/formResponse"
@@ -551,8 +559,8 @@
               <option value="잘 모르겠음">아직 잘 모르겠음</option>
             </select>
           </label>
-          <label><span>현재 검토 중인 시스템과 고민 <em>필수</em></span>
-            <textarea name="entry.1400718553" required rows="6" placeholder="잘 정리하지 않아도 괜찮습니다. 시스템의 목적, 걸려 있는 규제·인증, 기존 시스템, 팀 상황을 편하게 적어주세요."></textarea>
+          <label><span><span data-app-copy="앱의 용도와 필요한 기능">현재 검토 중인 시스템과 고민</span> <em>필수</em></span>
+            <textarea data-message name="entry.1400718553" required rows="6" placeholder="잘 정리하지 않아도 괜찮습니다. 시스템의 목적, 걸려 있는 규제·인증, 기존 시스템, 팀 상황을 편하게 적어주세요."></textarea>
           </label>
           <label><span>기존 시스템·도구</span>
             <input type="text" name="entry.536924147" placeholder="예: 자체 ERP, EMR, 그룹웨어">
@@ -565,10 +573,12 @@
               <option value="3개월 이후">3개월 이후</option>
             </select>
           </label>
-          <button type="submit"><span>적합성 확인 신청</span></button>
-          <p class="form-note" data-form-status aria-live="polite">입력 내용은 상담 확인을 위해 알렉스소프트(ALEXSOFT)의 Google Forms로 전송됩니다.</p>
+          <p class="form-note" id="inquiry-destination">상담을 위해 입력하신 내용을 알렉스소프트의 Google Forms로 보냅니다.</p>
+          <noscript><p class="form-note">이 페이지에서는 접수 여부를 확인할 수 없습니다. 확인이 필요하면 위 이메일이나 전화로 연락해 주세요.</p></noscript>
+          <button type="submit" aria-describedby="inquiry-destination"><span>적합성 확인 신청</span></button>
         </form>
-        <iframe class="visually-hidden" name="google-form-response" title="문의 전송 결과" data-google-form-target></iframe>
+        <p class="form-status" role="status" data-form-status aria-live="polite" aria-atomic="true"></p>
+        <iframe class="visually-hidden" tabindex="-1" aria-hidden="true" name="google-form-response" title="문의 전송 결과" data-google-form-target></iframe>
       </div>
     </section>
   </main>
@@ -581,6 +591,6 @@
       <p class="biz" data-nosnippet>상호 알렉스소프트(ALEXSOFT) · 대표 이용민 · 사업자등록번호 212-64-01036 · 사업장 부산광역시 수영구 광안해변로15번길 10 · © <span data-year>2026</span> ALEXSOFT</p>
     </div>
   </footer>
-  <script src="/diagnosis/diagnosis.js?v=20260921-f-1" defer></script>
+  <script src="/assets/inquiry.js?v=20270101" defer></script>
 </body>
 </html>

@@ -179,7 +179,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/assets/ink.css?v=bilingual-1">
+  <link rel="stylesheet" href="/assets/ink.css?v=20270101">
   <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
   <link rel="stylesheet" href="/brand-website/brand-website.css?v=20261110">
   <link rel="canonical" href="https://alexsoft.co.kr/en/brand-website/">
@@ -445,10 +445,12 @@
               <option value="3개월 이후">After 3 months</option>
             </select>
           </label>
-          <button type="submit"><span>Request a website consultation</span></button>
-          <p class="form-note" data-form-status="" aria-live="polite">Your information is sent to ALEXSOFT's Google Forms so we can review your inquiry.</p>
+          <p class="form-note" id="inquiry-destination">ALEXSOFT uses Google Forms to collect and review your inquiry.</p>
+          <noscript><p class="form-note">This page cannot confirm receipt. For a direct reply, use the email or phone number above.</p></noscript>
+          <button type="submit" aria-describedby="inquiry-destination"><span>Request a website consultation</span></button>
         </form>
-        <iframe class="visually-hidden" name="brand-google-form-response" title="Inquiry submission result" data-google-form-target=""></iframe>
+        <p class="form-status" role="status" data-form-status aria-live="polite" aria-atomic="true"></p>
+        <iframe class="visually-hidden" tabindex="-1" aria-hidden="true" name="brand-google-form-response" title="Inquiry submission result" data-google-form-target=""></iframe>
       </div>
     </section>
   </main>
@@ -461,6 +463,6 @@
       <p class="biz" data-nosnippet>ALEXSOFT (알렉스소프트) · Representative: Yongmin Lee · Business registration: 212-64-01036 · 10, Gwanganhaebyeon-ro 15beon-gil, Suyeong-gu, Busan, South Korea · © <span data-year>2026</span> ALEXSOFT</p>
     </div>
   </footer>
-  <script src="/en/brand-website/brand-website.js?v=20260921-f-1" defer></script>
+  <script src="/assets/inquiry.js?v=20270101" defer></script>
 </body>
 </html>

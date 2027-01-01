@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://alexsoft.co.kr'
 VERSION = 'bilingual-1'
+CSS_VERSION = '20270101'
 PAGES = ['index.html', 'diagnosis/index.html', 'healthcare/index.html', 'brand-website/index.html',
          'e-invoicing/index.html', 'work/index.html', 'insights/index.html']
 PAGES += sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'insights').glob('*/index.html'))
@@ -69,7 +70,7 @@ def sync(path, lang):
     s = re.sub(r'<script\s+src="/assets/analytics.js[^\"]*"[^>]*></script>\s*', '', s)
     # Run before body parsing so general-home selection does not flash the wrong language.
     s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  <script src="/assets/ink.js?v=' + VERSION + '"></script>\n  <script src="/assets/analytics.js?v=2" defer></script>', 1)
-    s = re.sub(r'/assets/ink.css(?:\?v=[^\"]+)?', '/assets/ink.css?v=' + VERSION, s)
+    s = re.sub(r'/assets/ink.css(?:\?v=[^\"]+)?', '/assets/ink.css?v=' + CSS_VERSION, s)
     s = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)',
                lambda m: m[1] + '\n' + json.dumps(structured_language(json.loads(m[2]), lang), ensure_ascii=False, indent=2) + '\n' + m[3], s, flags=re.S)
     if path != '404.html':

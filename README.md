@@ -29,6 +29,8 @@ python3 -m http.server 8074 --bind 127.0.0.1
 
 ## 콘텐츠 근거
 
+- **주간보호센터 가족 소식 앱** — 홈의 `#care-preview`와 `/work/#care-app` 및 영어 대응 페이지에 소개한다. 2027-01-01 기준 [센터 공개 사용 안내](https://gracedaycare.co.kr/app-guide/)에 표시된 네 예시 화면을 그대로 사용했다. `screens/{staff-mask,staff-checked,family-home,family-detail}.webp`가 이 저장소의 `assets/work/care-*.webp`에 대응한다. 화면을 교체할 때는 공개용 예시인지 직접 검토한 뒤 `scripts/check-public-content.py`의 해당 지문을 함께 갱신한다. 한·영 페이지의 공식 앱명, 프로젝트 페이지의 Google Play 링크와 `llms.txt`의 사례 링크만 정해진 위치에서 허용한다. 비공개 설계서·데모·로그인 화면·실사용자의 자료는 포함하지 않는다.
+
 - 대표 개인 자격: **AWS Certified Solutions Architect – Professional**. 홈 `#about`와 `/en/#about`의 경력 표 마지막 행에 표시하며, [Credly 공개 배지](https://www.credly.com/badges/d0c993e5-ae64-4601-b926-ca54c0c3af7d/public_url)로 연결한다. 제공받은 공식 PNG를 `assets/certifications/aws-certified-solutions-architect-professional.png`에 원본 바이트 그대로 보관한다. 취득일·최근 취득 표현을 표시하지 않고, 회사 인증·AWS 파트너십·별도의 AWS 실적을 뜻하는 표현을 넣지 않는다. 구조화 데이터에서도 대표 `Person`의 `hasCredential`로만 연결한다.
 - `Cascade`(`/work/#cascade`): 공개 저장소 `github.com/alexsoft-hq/Cascade`의 README·CHANGELOG. 스크린샷은 저장소의 `docs/assets/screens/*.png`를 `assets/work/cascade-*.webp`로 변환한 것
 - `Mokpyo`(`/work/#mokpyo`, 구 Goalboard): [공개 저장소](https://github.com/alexsoft-hq/Mokpyo)의 README·한국어 설치 안내·MIT 라이선스. 2026-10-15 담당 에이전트 전달과 공개 상태 확인 기준 커밋은 `121f0639849d1bec537da93dae983c0d8e2ffbcc`. 팀 서버에 Docker로 설치해 브라우저로 함께 쓰는 오픈소스이며, 좌석 요금·유료 구독은 없다. 서버·선택 외부 서비스 비용과 ALEXSOFT의 별도 도입·연동·맞춤 개발 비용은 구분한다. 팀 공용 AI는 관리자 공급자 설정을 사용하고, 개인 AI의 MCP 리포트는 Mokpyo 서버의 LLM API 키 없이 동작한다. GitHub Release·공개 사전 빌드 이미지·Jira 직접 동기화·실제 Claude 연결 검증 완료를 주장하지 않는다. 40여 명 팀에서 Jira·시트로 업무를 관리하며 목표와 업무의 연결을 보기 어려워 직접 만들어 사용했다는 경험은 사용자 확인 내용이며 성과 수치를 덧붙이지 않는다. 기존 스크린샷 `assets/work/mokpyo-*.webp`는 이전 로컬 데모의 가상 팀·목표이며 최신 공개 버전 전체 UI나 실제 팀 성과를 입증하지 않는다.

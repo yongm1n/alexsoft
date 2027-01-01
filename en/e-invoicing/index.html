@@ -132,7 +132,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/assets/ink.css?v=bilingual-1">
+  <link rel="stylesheet" href="/assets/ink.css?v=20270101">
   <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
   <link rel="stylesheet" href="/e-invoicing/e-invoicing.css?v=20260910-i-4">
   <noscript><style>.ink .draw{stroke-dashoffset:0;animation:none}</style></noscript>
@@ -227,13 +227,13 @@
             <text class="s" x="490" y="148" text-anchor="middle">e-Invoice schema</text>
             <rect class="bx" x="650" y="92" width="180" height="76" rx="2"></rect>
             <text class="t" x="740" y="124" text-anchor="middle">Sign &amp; transmit</text>
-            <text class="s" x="740" y="148" text-anchor="middle">Signatures · Secure channel</text>
+            <text class="s" x="740" y="148" text-anchor="middle">Digital signature · TLS</text>
             <rect class="bx" x="900" y="92" width="180" height="76" rx="2"></rect>
             <text class="t" x="990" y="124" text-anchor="middle">Receive &amp; validate</text>
             <text class="s" x="990" y="148" text-anchor="middle">Tax authority</text>
             <circle class="n" cx="1160" cy="130" r="9"></circle>
-            <text class="s" x="1160" y="180" text-anchor="middle">Query · Audit</text>
-            <text class="m" x="365" y="118" text-anchor="middle">Transform</text>
+            <text class="s" x="1144" y="188" text-anchor="middle">Query · Audit</text>
+            <text class="m" x="365" y="118" text-anchor="middle">Convert</text>
             <text class="m" x="615" y="118" text-anchor="middle">Validate</text>
             <text class="m" x="865" y="118" text-anchor="middle">TLS</text>
             <path class="l d draw late" d="M990 168 V236 H240 V168"></path>
@@ -241,8 +241,14 @@
             <path class="l d" d="M400 60 H1080"></path>
             <text class="m" x="740" y="48" text-anchor="middle">Design scope — Document standards · Exchange security · Development architecture</text>
           </svg>
+          <ol class="ink-flow" role="list" aria-label="How e-invoices are sent and tracked">
+            <li><strong>Collect transaction data</strong><span>Start with records from ERP, point-of-sale or accounting systems.</span></li>
+            <li><strong>Create a standard invoice</strong><span>Convert each record and check it against the e-invoice schema.</span></li>
+            <li><strong>Sign and send</strong><span>Apply a digital signature and send the document over TLS.</span></li>
+            <li><strong>Receive and validate</strong><span>The Philippine tax authority checks the invoice in its EIS.</span></li>
+            <li><strong>Review the result</strong><span>Receipts and error codes return to the original system so staff can review the audit trail and retry failed submissions.</span></li>
+          </ol>
         </div>
-        <p class="scroll-hint">← Scroll sideways to see the full architecture →</p>
 
         <div class="steps cols-3" style="margin-top:clamp(30px,4vw,48px)">
           <div data-reveal=""><h3>Document specifications for many participants</h3><p>The documents must carry the same meaning across businesses and systems, beyond the internal format of any one organization.</p></div>

@@ -6,6 +6,44 @@
 /* 히어로 제목의 잉크색 강조 (홈 .hero-copy h1 em과 같은 처리) */
 .hero-flat h1 em{font-style:normal;color:var(--cobalt)}
 
+/* Deep links can span more than twenty phone screens. */
+html{scroll-behavior:auto}
+/* Project names and uses stay together, even when English labels wrap. */
+.work-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.project-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(16px,2.3vw,32px)}
+.project-index a{position:relative;padding:12px 20px 12px 0;border-bottom:1px solid var(--rule);font-size:16px;font-weight:600;line-height:1.45}
+.project-index a::after{content:"";position:absolute;top:19px;right:4px;width:7px;height:7px;border:solid var(--cobalt);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.project-index a:hover,.project-index a:focus-visible{color:var(--cobalt);border-color:currentColor}
+.project-index span{display:block;font-size:14px;font-weight:400;color:var(--graphite);margin-top:3px}
+@media(max-width:960px){
+  .work-intro{grid-template-columns:1fr;gap:22px}
+  .project-index{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:800px){
+  .project-index{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .project-index a{font-size:15px;padding-right:14px}
+  .project-index span{font-size:13px}
+}
+@media(max-width:380px){
+  .project-index a{font-size:14px;padding-right:0}
+  .project-index a::after{display:none}
+}
+
+/* Keep the screenshot, its explanation and the supporting facts aligned. */
+.shot.hero figcaption{display:grid;gap:4px 24px}
+.shot.hero figcaption strong{color:var(--ink);font-weight:600}
+.shot.hero figcaption span,.facts.wide dd,.facts.wide dd small{max-width:58ch}
+.facts.wide dd small{font-size:14px}
+@media(min-width:1000px){
+  .shot.hero figcaption{grid-template-columns:96px minmax(0,1.1fr) minmax(0,1fr);padding-block:16px}
+  .facts.wide dd:has(>small){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:baseline;max-width:none;padding-right:14px}
+  .facts.wide dd small{margin:0}
+}
+@media(max-width:540px){
+  .facts.wide>div,html[lang="en"] .facts.wide>div{grid-template-columns:1fr;gap:5px}
+  .facts.wide dt{padding-top:0}
+}
+
 /* 부산·거제 한눈 — 한 사례 안에 두 도시를 나란히 소개 */
 .cities-project,.city{scroll-margin-top:80px}
 .city-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
@@ -13,6 +51,5 @@
 .city h3{font-size:20px;line-height:1.5}
 .city p{font-size:15px;line-height:1.85;color:var(--graphite);margin:0}
 .city .links{margin-top:auto}
-.cities-project figcaption{font-family:var(--sans);letter-spacing:0;font-size:12px;line-height:1.7}
 .city-facts{margin-top:clamp(28px,4vw,44px)}
 @media(max-width:720px){.city-grid{grid-template-columns:1fr;gap:36px}}

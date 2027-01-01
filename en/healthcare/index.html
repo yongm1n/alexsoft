@@ -185,9 +185,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/assets/ink.css?v=bilingual-1">
+  <link rel="stylesheet" href="/assets/ink.css?v=20270101">
   <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
-  <link rel="stylesheet" href="/healthcare/healthcare.css?v=20260910-i-4">
+  <link rel="stylesheet" href="/healthcare/healthcare.css?v=20270101">
   <noscript><style>.ink .draw{stroke-dashoffset:0;animation:none}</style></noscript>
   <link rel="canonical" href="https://alexsoft.co.kr/en/healthcare/">
   <link rel="alternate" hreflang="ko" href="https://alexsoft.co.kr/healthcare/">
@@ -266,7 +266,7 @@
             <text class="m" x="600" y="32" text-anchor="middle">Medical law · Certification · Privacy boundaries</text>
             <rect class="bx" x="40" y="122" width="230" height="82" rx="2"></rect>
             <text class="t" x="155" y="156" text-anchor="middle">Medical SaaS · Digital health</text>
-            <text class="s" x="155" y="180" text-anchor="middle">Product features · Clinical workflows</text>
+            <text class="s" x="155" y="180" text-anchor="middle">Features · Clinical workflows</text>
             <path class="l draw" d="M270 163 H455"></path>
             <text class="m" x="362" y="150" text-anchor="middle">APIs · Messages</text>
             <rect class="bx" x="455" y="98" width="290" height="130" rx="2"></rect>
@@ -283,8 +283,13 @@
             <path class="l d draw late" d="M1045 248 V286 H155 V204"></path>
             <text class="s" x="600" y="308" text-anchor="middle">Results and errors return to staff screens and operating procedures</text>
           </svg>
+          <ol class="ink-flow" role="list" aria-label="How healthcare products connect to hospital systems">
+            <li><strong>Healthcare software</strong><span>Medical SaaS and digital health products exchange data through APIs and messages as part of clinical work.</span></li>
+            <li><strong>Integration layer</strong><span>Map data to HL7 FHIR and code systems. Design access controls, audits and retries around legal, certification and privacy requirements.</span></li>
+            <li><strong>EMR and hospital systems</strong><span>The EMR handles care, prescriptions and records. Other hospital systems handle appointments, administration and billing.</span></li>
+            <li><strong>Review the result</strong><span>Staff see results and errors on screen and follow the relevant operating procedures.</span></li>
+          </ol>
         </div>
-        <p class="scroll-hint">← Scroll sideways to see the full architecture →</p>
 
         <div class="steps cols-3">
           <div data-reveal=""><h3>EMR and hospital-system integration design</h3><p>We define APIs, messages, synchronization and failure boundaries around clinical workflows and existing interfaces.</p></div>
@@ -379,12 +384,18 @@
           </div>
           <label><span>Email <em>Required</em></span><input type="email" name="entry.2008957627" autocomplete="email" required="" placeholder="reply@example.com"></label>
           <label><span>Current systems and integration targets</span><input type="text" name="entry.536924147" placeholder="e.g. Medical SaaS, clinic-level EMR"></label>
-          <label><span>Scope and constraints under consideration <em>Required</em></span><textarea name="entry.1400718553" required="" rows="6" data-message="" placeholder="Tell us about the product's purpose, integration targets, certification and privacy requirements, and where you are currently stuck."></textarea></label>
+          <div class="inquiry-field">
+            <label for="inquiry-message"><span>Scope and constraints under consideration <em>Required</em></span></label>
+            <p class="form-hint" id="patient-privacy">Leave out patient names, medical records and any details that could identify a patient.</p>
+            <textarea id="inquiry-message" aria-describedby="patient-privacy" name="entry.1400718553" required="" rows="6" data-message="" placeholder="Tell us about the product's purpose, integration targets, certification and privacy requirements, and where you are currently stuck."></textarea>
+          </div>
           <label><span>Preferred timing</span><select name="entry.1009207624"><option value="미정">Not yet decided</option><option value="1개월 이내">Within 1 month</option><option value="1~3개월">1–3 months</option><option value="3개월 이후">After 3 months</option></select></label>
-          <button type="submit"><span>Request an integration scope review</span><i aria-hidden="true">↗</i></button>
-          <p class="form-note" data-form-status="" aria-live="polite">Your information is sent to ALEXSOFT's Google Forms so we can review your inquiry.</p>
+          <p class="form-note" id="inquiry-destination">ALEXSOFT uses Google Forms to collect and review your inquiry.</p>
+          <noscript><p class="form-note">This page cannot confirm receipt. For a direct reply, use the email or phone number above.</p></noscript>
+          <button type="submit" aria-describedby="inquiry-destination"><span>Request an integration scope review</span><i aria-hidden="true">↗</i></button>
         </form>
-        <iframe class="visually-hidden" name="healthcare-google-form-response" title="Inquiry submission result" data-google-form-target=""></iframe>
+        <p class="form-status" role="status" data-form-status aria-live="polite" aria-atomic="true"></p>
+        <iframe class="visually-hidden" tabindex="-1" aria-hidden="true" name="healthcare-google-form-response" title="Inquiry submission result" data-google-form-target=""></iframe>
       </div>
     </section>
   </main>
@@ -397,6 +408,6 @@
       <p class="biz" data-nosnippet>ALEXSOFT (알렉스소프트) · Representative: Yongmin Lee · Business registration: 212-64-01036 · 10, Gwanganhaebyeon-ro 15beon-gil, Suyeong-gu, Busan, South Korea · © <span data-year>2026</span> ALEXSOFT</p>
     </div>
   </footer>
-  <script src="/en/healthcare/healthcare.js?v=20260921-f-1" defer></script>
+  <script src="/assets/inquiry.js?v=20270101" defer></script>
 </body>
 </html>

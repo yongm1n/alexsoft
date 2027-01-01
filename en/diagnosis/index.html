@@ -243,9 +243,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/assets/ink.css?v=bilingual-1">
+  <link rel="stylesheet" href="/assets/ink.css?v=20270101">
   <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
-  <link rel="stylesheet" href="/diagnosis/diagnosis.css?v=20260910-i-4">
+  <link rel="stylesheet" href="/diagnosis/diagnosis.css?v=20270101">
   <noscript><style>.ink .draw{stroke-dashoffset:0;animation:none}</style></noscript>
   <link rel="canonical" href="https://alexsoft.co.kr/en/diagnosis/">
   <link rel="alternate" hreflang="ko" href="https://alexsoft.co.kr/diagnosis/">
@@ -417,15 +417,21 @@
             <text class="t" x="1090" y="222" text-anchor="middle">Monthly advice</text>
             <text class="m" x="170" y="88" text-anchor="middle">20 minutes · Free</text>
             <text class="t" x="170" y="160" text-anchor="middle">Fit check</text>
-            <text class="m" x="450" y="88" text-anchor="middle">Half a day–1 day · Prepaid</text>
-            <text class="t" x="450" y="160" text-anchor="middle">Architecture assessment session</text>
+            <text class="m" x="450" y="88" text-anchor="middle">½–1 day · Prepaid</text>
+            <text class="t" x="450" y="160" text-anchor="middle">Architecture assessment</text>
             <text class="m" x="720" y="88" text-anchor="middle">2–6 weeks · 50% upfront</text>
             <text class="t" x="720" y="160" text-anchor="middle">Design &amp; due diligence</text>
             <text class="m" x="1000" y="88" text-anchor="middle">Milestones · Max. 2 projects</text>
-            <text class="t" x="1000" y="160" text-anchor="middle">Development from the design</text>
+            <text class="t" x="1000" y="160" text-anchor="middle">Build from the design</text>
           </svg>
+          <ol class="ink-flow" role="list" aria-label="Project stages and terms">
+            <li><strong>Fit call</strong><span>20 minutes, free</span></li>
+            <li><strong>Architecture assessment</strong><span>Half a day to one day, prepaid</span></li>
+            <li><strong>Design and due diligence</strong><span>2–6 weeks, 50% upfront</span></li>
+            <li><strong>Development</strong><span>We build from the design in milestones and take on up to two projects at a time.</span></li>
+            <li><strong>Monthly advisory</strong><span>Optional after development</span></li>
+          </ol>
         </div>
-        <p class="scroll-hint">← Scroll sideways to see the full process →</p>
 
         <dl class="facts wide" style="margin-top:clamp(30px,4vw,48px)">
           <div><dt>BEFORE START</dt><dd>20-minute fit check<small>We hear about the problem and its constraints, then assess whether the work is a good fit. No documents are produced.</small></dd></div>
@@ -508,17 +514,19 @@
         <div class="head">
           <div>
             <div class="nib" aria-hidden="true"><svg viewBox="0 0 64 64"><path fill="#2456E4" fill-rule="evenodd" d="M32 7 59 56H5L32 7Zm0 19L22.5 42l6.6 4.8V56h5.8v-9.2l6.6-4.8L32 26Z"></path></svg><span>Fit check</span></div>
-            <h2 id="inquiry-title">Let us first check whether the work is a good fit.</h2>
+            <h2 id="inquiry-title" data-app-copy="What kind of app do you want to build?">Let us first check whether the work is a good fit.</h2>
           </div>
           <div>
-            <p class="head-note">Book a time to discuss your system and its constraints, or send the details using the form below.</p>
-            <div class="links" style="margin-top:6px"><a href="tel:+821065480292">Call +82-10-6548-0292 <span>→</span></a><a class="quiet" href="mailto:contact@alexsoft.co.kr">contact@alexsoft.co.kr <span>→</span></a></div>
+            <p class="head-note" data-app-copy="Tell us who will use the app and what problem it should solve. Use the form below or book a 20-minute call.">Book a time to discuss your system and its constraints, or send the details using the form below.</p>
           </div>
         </div>
-        <div class="links" style="margin-bottom:24px">
-          <a class="solid" href="https://cal.com/alexsoft-hq/consultation" target="_blank" rel="noopener noreferrer">Book a 20-minute consultation <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span></a>
-          <p class="mono">20 minutes · Cal Video · Times are shown in your selected time zone.</p>
+        <div class="links inquiry-contact">
+          <a class="solid" href="https://cal.com/alexsoft-hq/consultation" target="_blank" rel="noopener noreferrer">Book a 20-minute call <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span></a>
+          <a href="tel:+821065480292">Call +82-10-6548-0292 <span>→</span></a>
+          <a class="quiet" href="mailto:contact@alexsoft.co.kr">contact@alexsoft.co.kr <span>→</span></a>
+          <p class="mono">Calls use Cal Video. Times are shown in your selected time zone.</p>
         </div>
+        <p class="inquiry-selection" data-app-copy="We’ve preselected “Development from the design” for this inquiry. You can change it below."></p>
         <form class="form" action="https://docs.google.com/forms/d/e/1FAIpQLSe3Y0R4OwMIEWCu8aX6Z8y9aF-iMvkKao9TI9S7A7cdhCYvow/formResponse" method="post" target="google-form-response" accept-charset="UTF-8" data-inquiry-form="">
           <div class="visually-hidden" aria-hidden="true">
             <label>Website
@@ -544,8 +552,8 @@
               <option value="잘 모르겠음">Not sure yet</option>
             </select>
           </label>
-          <label><span>The system you are considering and your concerns <em>Required</em></span>
-            <textarea name="entry.1400718553" required="" rows="6" placeholder="A polished brief is not needed. Tell us about the system's purpose, regulatory or certification requirements, existing systems and your team."></textarea>
+          <label><span><span data-app-copy="App purpose and features">The system you are considering and your concerns</span> <em>Required</em></span>
+            <textarea data-message name="entry.1400718553" required="" rows="6" placeholder="A polished brief is not needed. Tell us about the system's purpose, regulatory or certification requirements, existing systems and your team."></textarea>
           </label>
           <label><span>Existing systems and tools</span>
             <input type="text" name="entry.536924147" placeholder="e.g. In-house ERP, EMR, groupware">
@@ -558,10 +566,12 @@
               <option value="3개월 이후">After 3 months</option>
             </select>
           </label>
-          <button type="submit"><span>Request a fit check</span></button>
-          <p class="form-note" data-form-status="" aria-live="polite">Your information is sent to ALEXSOFT's Google Forms so we can review your inquiry.</p>
+          <p class="form-note" id="inquiry-destination">ALEXSOFT uses Google Forms to collect and review your inquiry.</p>
+          <noscript><p class="form-note">This page cannot confirm receipt. For a direct reply, use the email or phone number above.</p></noscript>
+          <button type="submit" aria-describedby="inquiry-destination"><span>Request a fit check</span></button>
         </form>
-        <iframe class="visually-hidden" name="google-form-response" title="Inquiry submission result" data-google-form-target=""></iframe>
+        <p class="form-status" role="status" data-form-status aria-live="polite" aria-atomic="true"></p>
+        <iframe class="visually-hidden" tabindex="-1" aria-hidden="true" name="google-form-response" title="Inquiry submission result" data-google-form-target=""></iframe>
       </div>
     </section>
   </main>
@@ -574,6 +584,6 @@
       <p class="biz" data-nosnippet>ALEXSOFT (알렉스소프트) · Representative: Yongmin Lee · Business registration: 212-64-01036 · 10, Gwanganhaebyeon-ro 15beon-gil, Suyeong-gu, Busan, South Korea · © <span data-year>2026</span> ALEXSOFT</p>
     </div>
   </footer>
-  <script src="/en/diagnosis/diagnosis.js?v=20260921-f-1" defer></script>
+  <script src="/assets/inquiry.js?v=20270101" defer></script>
 </body>
 </html>
