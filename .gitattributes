@@ -1,0 +1,3 @@
+# Keep design review settings out of the static site packaged by git archive.
+/.impeccable export-ignore
+/.gitattributes export-ignore
