@@ -9,7 +9,7 @@ VERSION = 'bilingual-1'
 CSS_VERSION = '20270101'
 PAGES = ['index.html', 'diagnosis/index.html', 'healthcare/index.html', 'brand-website/index.html',
          'e-invoicing/index.html', 'work/index.html', 'insights/index.html']
-PAGES += sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'insights').glob('*/index.html'))
+PAGES += sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / 'insights').glob('*/index.html'))
 PAGES += ['insights/ai-business-website/slides.html', '404.html', 'blog/index.html']
 
 
@@ -45,7 +45,7 @@ def sync(path, lang):
     file = ROOT / (('en/' if lang == 'en' else '') + path)
     if not file.exists(): return  # A translation still being authored is not generated here.
     s = file.read_text()
-    page_url = BASE + route(str(file.relative_to(ROOT)))
+    page_url = BASE + route(file.relative_to(ROOT).as_posix())
     ko = BASE + route(path)
     en = BASE + route('en/' + path)
     switch = language_links(path, lang)
