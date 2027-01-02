@@ -81,7 +81,7 @@ python3 -m http.server 8074 --bind 127.0.0.1
 
 글에는 작성 주체인 알렉스소프트의 소개 링크와 게시일·수정일을 표시한다. BlogPosting의 author는 Organization으로 이름과 홈페이지를 명시하고, WebPage·BreadcrumbList·Insights 목록을 서로 연결한다. 실제 편집일만 `dateModified`와 사이트맵의 `lastmod`에 기록한다. 글을 읽는 데 JavaScript가 필요하지 않아야 한다.
 
-005의 본문 이미지 3장은 `images/website-{owner,workflow,ownership}.webp`에 원본 바이트 그대로 보관한다. 대표 이미지는 우선 로딩하고 나머지는 지연 로딩하며, 실제 크기와 기존 대체 텍스트·AI 삽화 출처를 유지한다. BlogPosting의 image에는 실제 본문 대표 이미지 주소를, 사이트맵에는 본문에 표시하는 이미지 3개 주소를 사용한다. OG 공유 이미지는 기존 `og.jpg`를 유지한다. 교육자료를 재가져오면 이 외부 이미지 주소와 작성자·날짜·검색 미리보기 메타, 승인된 글꼴을 다시 확인한다.
+005의 본문 이미지 3장은 `images/website-{owner,workflow,ownership}.webp`에 원본 바이트 그대로 보관한다. 대표 이미지는 우선 로딩하고 나머지는 지연 로딩하며, 실제 크기와 기존 대체 텍스트·AI 삽화 출처를 유지한다. BlogPosting의 image에는 실제 본문 대표 이미지 주소를, 사이트맵에는 본문에 표시하는 이미지 3개 주소를 사용한다. OG 공유 이미지는 기존 `og.jpg`를 유지한다. 교육자료를 재가져오면 이 외부 이미지 주소와 작성자·날짜·검색 미리보기 메타, 승인된 글꼴을 다시 확인한다. 슬라이드는 첫 장 제목만 `h1`로 두고 나머지 장 제목은 `h2.slide-title`로 쓴다. 네이버 사이트 진단이 한 페이지의 `h1` 중복을 경고한다.
 
 `robots.txt`는 Googlebot·Bingbot·OAI-SearchBot·PerplexityBot을 포함한 검색 크롤러에 Insights 수집을 허용한다. 봇별 중복 규칙을 추가하거나 학습용 봇 정책을 임의로 바꾸지 않는다. `concept-02`–`concept-04`는 페이지의 `noindex`로 검색에서 제외하며, 수집기가 이 값을 읽을 수 있도록 `robots.txt`에서 막지 않는다. `llms.txt`는 보조 안내이며 Google 검색·AI 검색 노출의 필수 파일이 아니다. 수집 허용·정상 HTTP 응답·구조화 데이터 유효성과 실제 색인·AI 인용 성과는 구분한다.
 
