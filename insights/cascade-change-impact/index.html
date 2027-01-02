@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <script src="/assets/ink.js?v=bilingual-1"></script>
+  <script src="/assets/ink.js?v=bilingual-2"></script>
   <script src="/assets/analytics.js?v=2" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FAF8F4">
@@ -118,7 +118,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="/insights/article.css?v=20260912-3">
+  <link rel="stylesheet" href="/insights/article.css?v=20270102">
   <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
   <style id="alexsoft-chrome">
 /* 알렉스소프트 사이트 헤더·푸터 — 글 본문 스타일과 섞이지 않도록 이 두 요소 안에만 적용 */
@@ -156,6 +156,8 @@ header.top .language-switch{display:flex;gap:6px;font-size:13px;line-height:1.5;
 header.top .main-nav a,header.top .language-switch a{display:inline-flex;justify-content:center;align-items:center;min-width:44px;min-height:44px;padding:0;text-decoration:none}
 header.top .main-nav a.cta,header.top .main-nav a[aria-current="page"]{border-bottom:0;text-decoration:underline;text-decoration-color:var(--cobalt,#2456E4);text-underline-offset:6px}
 header.top .language-switch a[aria-current="true"]{color:var(--ink,#17191D);font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.language-hint{margin:0;text-align:center;font-size:14px;line-height:1.5;border-bottom:1px solid var(--rule-soft,#EAE7E0)}
+.language-hint a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:4px}
 @media(max-width:900px){
  header.top .shell{gap:0 12px;grid-template-columns:minmax(0,1fr) auto;padding-top:4px;padding-bottom:2px}
  header.top .language-switch{grid-column:2;grid-row:1;border:0;padding-left:0}
@@ -192,16 +194,16 @@ footer.site .biz{width:100%;font-size:13px;line-height:1.8;color:rgba(255,255,25
   <header class="top">
     <a class="skip" href="#main">본문으로 건너뛰기</a>
     <div class="shell">
-      <a class="mark" href="/?lang=ko" aria-label="알렉스소프트 홈">
+      <a class="mark" href="/" aria-label="알렉스소프트 홈">
         <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#17191D"/><path fill="#FAF8F4" fill-rule="evenodd" d="M32 7 59 56H5L32 7Zm0 19L22.5 42l6.6 4.8V56h5.8v-9.2l6.6-4.8L32 26Z"/><circle cx="32" cy="40" r="3.7" fill="#4B78FF"/></svg>
         ALEXSOFT
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
         <a href="/work/">프로젝트</a>
         <a href="/insights/">인사이트</a>
-        <a href="/?lang=ko#services">서비스</a>
-        <a href="/?lang=ko#about">회사소개</a>
-        <a class="cta" href="/?lang=ko#start">문의</a>
+        <a href="/#services">서비스</a>
+        <a href="/#about">회사소개</a>
+        <a class="cta" href="/#start">문의</a>
       </nav>
       <div class="language-switch" role="group" aria-label="언어 선택"><a href="/insights/cascade-change-impact/" data-language="ko" lang="ko" hreflang="ko" aria-current="true">한국어</a><a href="/en/insights/cascade-change-impact/" data-language="en" lang="en" hreflang="en">English</a></div>
     </div>
@@ -218,7 +220,7 @@ footer.site .biz{width:100%;font-size:13px;line-height:1.8;color:rgba(255,255,25
         <p class="insight-eyebrow">ALEXSOFT INSIGHTS</p>
         <h1 id="article-title">DB부터 화면까지, 코드 변경의 영향을 따라가는 Cascade</h1>
         <p class="insight-dek">DB 컬럼에서 SQL과 서버 API, 화면까지 이어지는 관계를 따라가며 코드 변경을 검토합니다. Cascade의 비교 보고서를 다듬은 경험과 앞으로의 발전 방향을 정리했습니다.</p>
-        <div class="insight-meta"><span>글 · <a href="/?lang=ko#about" rel="author">알렉스소프트(ALEXSOFT)</a> · 소프트웨어 개발</span><span>게시 <time datetime="2026-09-15">2026-09-15</time></span><span>수정 <time datetime="2026-09-15">2026-09-15</time></span></div>
+        <div class="insight-meta"><span>글 · <a href="/#about" rel="author">알렉스소프트(ALEXSOFT)</a> · 소프트웨어 개발</span><span>게시 <time datetime="2026-09-15">2026-09-15</time></span><span>수정 <time datetime="2026-09-15">2026-09-15</time></span></div>
         <figure class="insight-hero-image">
   <a href="images/cascade-flow-from-screen-ko.png" target="_blank" rel="noopener" aria-label="공개 오픈소스 litemall의 주문 화면에서 프런트엔드 함수, 서버 API, 서비스와 SQL 매퍼로 이어지는 Cascade 흐름 화면 — 원본 크기로 보기 (새 창)"><img src="images/cascade-flow-from-screen-ko.png" alt="공개 오픈소스 litemall의 주문 화면에서 프런트엔드 함수, 서버 API, 서비스와 SQL 매퍼로 이어지는 Cascade 흐름 화면" width="1440" height="900" loading="eager" fetchpriority="high" decoding="async"></a>
   <figcaption><em>공식 저장소에 공개된 litemall 분석 화면입니다. 주문 화면에서 연결된 코드를 따라가며, 각 연결에 붙은 근거 등급도 함께 읽습니다.</em></figcaption>
@@ -269,6 +271,11 @@ footer.site .biz{width:100%;font-size:13px;line-height:1.8;color:rgba(255,255,25
 <p>사람과 AI가 같은 근거를 읽게 하는 것도 이어갈 방향입니다. Cascade에는 이미 AI 에이전트가 분석 결과를 요청하는 연결 방식인 MCP가 있습니다. 개발자가 화면에서 읽는 연결 경로와 근거 등급을 에이전트도 같은 기준으로 사용하고, 왜 그 부분을 검토해야 하는지 설명할 수 있도록 다듬으려 합니다. 실제 사용에서 자주 만나는 검토 과제를 기준으로 개발 순서도 잡아가겠습니다.</p>
 <p>코드를 검토하다 보면 “여기까지 확인했습니다”라고 설명해야 할 때가 있습니다. 어떤 변경을 확인했고, 어떤 연결을 따라 검토했는지 함께 보여 주고 싶습니다. Cascade를 그런 설명에 쓸 수 있는 도구로 계속 만들어가려 합니다.</p>
           </div>
+    <aside class="insight-service" aria-labelledby="service-title">
+      <h2 id="service-title">상담 안내</h2>
+      <p>운영 중인 시스템을 바꾸기 전에 영향 범위와 작업 순서를 정해야 한다면 현재 상황과 원하는 결과를 들려주세요. 20분 무료 상담에서 알렉스소프트가 맡기에 맞는 일인지 함께 판단합니다.</p>
+      <div class="links"><a href="/diagnosis/">시스템 진단·설계·개발 서비스 <span aria-hidden="true">→</span></a><a href="https://cal.com/alexsoft-hq/consultation" target="_blank" rel="noopener noreferrer">20분 상담 예약 <span aria-hidden="true">↗</span></a></div>
+    </aside>
           <aside class="insight-related" aria-labelledby="related-title">
             <h2 id="related-title">함께 읽을 글</h2>
             <ul>
@@ -284,7 +291,7 @@ footer.site .biz{width:100%;font-size:13px;line-height:1.8;color:rgba(255,255,25
 
   <footer class="site">
     <div class="shell">
-      <a class="mark" href="/?lang=ko"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#FAF8F4"/><path fill="#17191D" fill-rule="evenodd" d="M32 7 59 56H5L32 7Zm0 19L22.5 42l6.6 4.8V56h5.8v-9.2l6.6-4.8L32 26Z"/><circle cx="32" cy="40" r="3.7" fill="#4B78FF"/></svg>ALEXSOFT</a>
+      <a class="mark" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#FAF8F4"/><path fill="#17191D" fill-rule="evenodd" d="M32 7 59 56H5L32 7Zm0 19L22.5 42l6.6 4.8V56h5.8v-9.2l6.6-4.8L32 26Z"/><circle cx="32" cy="40" r="3.7" fill="#4B78FF"/></svg>ALEXSOFT</a>
       <nav aria-label="바닥글 메뉴"><a href="/diagnosis/">아키텍처 설계·개발</a><a href="/e-invoicing/">e-invoicing이란</a><a href="/healthcare/">의료정보 시스템</a><a href="/brand-website/">브랜드 웹사이트</a><a href="/work/">사례</a><a href="/insights/">인사이트</a><a href="mailto:contact@alexsoft.co.kr">이메일</a><a href="tel:+821065480292">전화 010-6548-0292</a></nav>
       <div class="channels"><span class="mono">CHANNELS</span><a href="https://blog.naver.com/alex-soft" target="_blank" rel="noopener">Naver Blog ↗</a><a href="https://www.instagram.com/alexsoft.co.kr" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://github.com/alexsoft-hq" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       <p class="biz" data-nosnippet>상호 알렉스소프트(ALEXSOFT) · 대표 이용민 · 사업자등록번호 212-64-01036 · 사업장 부산광역시 수영구 광안해변로15번길 10 · © <span data-year>2026</span> ALEXSOFT</p>

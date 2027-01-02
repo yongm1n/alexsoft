@@ -55,7 +55,7 @@ for path in sync.PAGES:
         check(len(page.ids)==len(set(page.ids)),name+': duplicate IDs')
         if path=='blog/index.html': continue
         check(page.attrs('link',rel='canonical',href=url),name+': wrong canonical')
-        for code,href in [('ko',BASE+sync.route(path)+('?lang=ko' if path=='index.html' else '')),('en',BASE+sync.route('en/'+path)),('x-default',BASE+'/' if path=='index.html' else BASE+sync.route('en/'+path))]:
+        for code,href in [('ko',BASE+sync.route(path)),('en',BASE+sync.route('en/'+path)),('x-default',BASE+sync.route('en/'+path))]:
             check(page.attrs('link',rel='alternate',hreflang=code,href=href),name+': wrong '+code+' alternate')
         check(len([a for t,a in page.tags if 'data-language' in a])==2,name+': expected two language links')
         check(bool(re.search(r'<title>.+?</title>',page.raw,re.S)),name+': title missing')
@@ -67,6 +67,7 @@ for path in sync.PAGES:
                 expected=(ROOT/f'scripts/i18n/{kind}.{lang}.html').read_text().rstrip().replace('{{LANGUAGE_LINKS}}',sync.language_links(path,lang))
                 actual=re.search(f'<{tag} class="{cls}">.*?</{tag}>',page.raw,re.S).group()
                 check(actual==expected,name+': shared '+kind+' drift')
+        check(not [a for a in page.attrs('a') if urlsplit(a.get('href') or '').query=='lang=ko'],name+': link to non-canonical Korean home')
         for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>',page.raw,re.S):
             try: json.loads(block)
             except ValueError: check(False,name+': invalid JSON-LD')

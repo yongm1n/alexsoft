@@ -37,13 +37,14 @@ try{
     (blocked?`Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Blocked','SecurityError')}});`:'');
   languageScript=(await call('Page.addScriptToEvaluateOnNewDocument',{source})).identifier;
  }
- for(const [languages,expected] of [[['ko-KR'],'/'],[['en-US'],'/en/'],[['en-GB'],'/en/'],[['fr-FR','ko-KR','en-US'],'/'],[['en-GB','ko-KR'],'/en/'],[['ja-JP'],'/en/']]){
-  await setBrowser(languages);await visit('/',expected);pass('new visitor '+languages.join(','),{path:expected});
+ for(const [languages,hint] of [[['ko-KR'],false],[['en-US'],true],[['en-GB'],true],[['fr-FR','ko-KR','en-US'],false],[['en-GB','ko-KR'],true],[['ja-JP'],true]]){
+  await setBrowser(languages);await visit('/');assert.equal(await evaluate("document.documentElement.lang"),'ko');assert.equal(await evaluate("!!document.querySelector('.language-hint a[href*=\"/en/\"]')"),hint);pass('new visitor stays on Korean home '+languages.join(','),{hint});
  }
  await setBrowser(['ko-KR']);await visit('/en/');pass('explicit English ignores Korean browser');
  await evaluate("localStorage.setItem('alexsoft.language','en')");await visit('/?lang=ko');await visit('/work/');pass('explicit Korean home/detail ignore English preference');
  await visit('/','/en/');pass('saved English precedes Korean browser');
- await evaluate("localStorage.setItem('alexsoft.language','ko')");await setBrowser(['en-US']);await visit('/');pass('saved Korean precedes English browser');
+ await evaluate("localStorage.setItem('alexsoft.language','ko')");await setBrowser(['en-US']);await visit('/');assert.equal(await evaluate("!!document.querySelector('.language-hint')"),false);pass('saved Korean hides the English suggestion');
+ await evaluate("localStorage.setItem('alexsoft.language','en')");await visit('/work/');await evaluate("document.querySelector('header.top .mark').click()");await waitFor('location.pathname==="/" && document.readyState==="complete"');await sleep(200);assert.equal(await evaluate('location.pathname'),'/');pass('home link on a Korean page ignores saved English');
  await evaluate("localStorage.clear()");await setBrowser(['ko-KR']);await visit('/');
  await evaluate("document.querySelector('[data-language=en]').click()");await waitFor('location.pathname==="/en/" && document.readyState==="complete"');
  await evaluate('history.back()');await waitFor('location.pathname==="/" && document.readyState==="complete"');await sleep(200);assert.equal(await evaluate('location.pathname'),'/');pass('back to general Korean home does not loop after English selection');
@@ -55,13 +56,13 @@ try{
  await evaluate('history.forward()');await waitFor('location.pathname==="/en/work/" && document.readyState==="complete"');pass('forward keeps switched page');
  await visit('/en/#en-founder','/en/#about');pass('legacy English founder link resolves');
  await visit('/work/');await evaluate("document.querySelector('#cloud-emr').scrollIntoView({behavior:'instant'})");await evaluate("document.querySelector('[data-language=en]').click()");await waitFor('location.pathname==="/en/work/" && document.readyState==="complete"');assert.equal(await evaluate('location.hash'),'#cloud-emr');pass('switch after scrolling preserves visible section');
- await setBrowser(['en-GB'],true);await visit('/','/en/');await evaluate("document.querySelector('[data-language=ko]').click()");await waitFor('location.search==="?lang=ko" && document.readyState==="complete"');
- await call('Page.reload');await waitFor('location.search==="?lang=ko" && document.readyState==="complete"');pass('blocked localStorage still switches and survives refresh');
+ await setBrowser(['en-GB'],true);await visit('/en/');await evaluate("document.querySelector('[data-language=ko]').click()");await waitFor('location.pathname==="/" && document.readyState==="complete"');
+ await call('Page.reload');await waitFor('location.pathname==="/" && document.readyState==="complete"');pass('blocked localStorage still switches and survives refresh');
  await setBrowser(['en-US']);await visit('/en/');await evaluate('localStorage.clear()');
  const articleDirs=(await readdir('insights',{withFileTypes:true})).filter(d=>d.isDirectory()).map(d=>d.name);
  const paths=['/','/work/','/diagnosis/','/healthcare/','/brand-website/','/e-invoicing/','/insights/',...articleDirs.map(x=>'/insights/'+x+'/'),'/insights/ai-business-website/slides.html','/404.html'];
  for(const lang of ['ko','en'])for(const path of paths){
-  const url=lang==='en'?'/en'+path:path==='/'?'/?lang=ko':path;
+  const url=lang==='en'?'/en'+path:path;
   // Missing translation is a real failure; callers can run a partial matrix with QA_SKIP_SLIDES=1 during authoring.
   if(process.env.QA_SKIP_SLIDES && path.endsWith('slides.html'))continue;
   await visit(url);
@@ -77,7 +78,7 @@ try{
   }
  }
  for(const lang of ['ko','en']) {
-  await visit(lang==='ko'?'/?lang=ko':'/en/');
+  await visit(lang==='ko'?'/':'/en/');
   for(const width of [320,390,1440]){
    await call('Emulation.setDeviceMetricsOverride',{width,height:width===1440?1000:844,deviceScaleFactor:1,mobile:false});
    await evaluate("document.querySelector('.credential').scrollIntoView({block:'center',behavior:'instant'})");
@@ -98,7 +99,7 @@ try{
  await visit('/en/insights/ai-business-website/slides.html#slide-20');await evaluate("document.querySelector('[data-language=ko]').click()");await waitFor('location.pathname==="/insights/ai-business-website/slides.html" && location.hash==="#slide-20" && document.readyState==="complete"');
  assert.equal(await evaluate("document.querySelector('.slide.active').id"),'slide-20');pass('tutorial language switch retains slide');
  await call('Emulation.setScriptExecutionDisabled',{value:true});
- for(const path of ['/?lang=ko','/en/','/en/work/','/en/diagnosis/','/en/insights/ai-result-quality/','/en/insights/ai-business-website/slides.html']){
+ for(const path of ['/','/en/','/en/work/','/en/diagnosis/','/en/insights/ai-result-quality/','/en/insights/ai-business-website/slides.html']){
   if(process.env.QA_SKIP_SLIDES && path.endsWith('slides.html'))continue;
   await visit(path);const data=await evaluate(`({text:document.body.innerText.length,links:document.querySelectorAll('[data-language]').length,slides:[...document.querySelectorAll('.slide')].filter(e=>getComputedStyle(e).display!=='none').length})`);assert.ok(data.text>500);assert.equal(data.links,2);if(path.endsWith('slides.html'))assert.equal(data.slides,63);pass('JavaScript disabled '+path,data);
  }

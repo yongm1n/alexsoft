@@ -37,6 +37,11 @@ a:hover { color:var(--insight-coral); }
 .insight-body li { margin:.4em 0; padding-left:.15em; }
 .insight-body figure { margin:3em 0; }
 .insight-related { margin-top:4.2em; padding-top:26px; border-top:2px solid var(--insight-ink); font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif; font-size:14px; line-height:1.75; }
+.insight-service { margin-top:4.2em; padding:24px 26px; border:1px solid var(--insight-line); font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif; font-size:16px; line-height:1.75; }
+.insight-service h2 { margin:0 0 .6em; padding:0; border:0; font-size:18px; letter-spacing:-.02em; }
+.insight-service p { margin:0 0 1em; }
+.insight-service .links { display:flex; flex-wrap:wrap; gap:6px 24px; margin:0; }
+.insight-service .links a { text-decoration:underline; text-underline-offset:4px; }
 .insight-related h2 { margin:0 0 .8em; padding:0; border:0; font-size:18px; letter-spacing:-.02em; }
 .insight-related .related-title { display:block; margin:0 0 1em; font-size:16px; text-decoration:underline; }
 .insight-related .links { margin:0; }

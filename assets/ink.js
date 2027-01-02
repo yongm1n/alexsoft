@@ -9,8 +9,7 @@
   var saved;
   try { saved = root.localStorage.getItem(key); } catch (_) { /* Storage is optional. */ }
   var navigation = root.performance && root.performance.getEntriesByType('navigation')[0];
-  var target = api.homeRedirect(root.location.href, saved, root.navigator.languages,
-    root.navigator.language, navigation && navigation.type);
+  var target = api.homeRedirect(root.location.href, saved, doc.referrer, navigation && navigation.type);
   if (target) root.location.replace(target);
 
   function init() {
@@ -24,6 +23,15 @@
       var u = new URL(root.location.href); u.hash = aliases[oldId];
       root.history.replaceState(null, '', u.href);
       doc.getElementById(aliases[oldId]).scrollIntoView();
+    }
+    var header = doc.querySelector('header.top');
+    if (header && api.suggestEnglish(root.location.href, saved, root.navigator.languages, root.navigator.language)) {
+      var hint = doc.createElement('p');
+      hint.className = 'language-hint'; hint.lang = 'en';
+      var link = doc.createElement('a');
+      link.href = '/en/'; link.setAttribute('data-language', 'en');
+      link.textContent = 'This page is also available in English →';
+      hint.appendChild(link); header.insertAdjacentElement('afterend', hint);
     }
     doc.querySelectorAll('[data-language]').forEach(function (a) {
       // Keep real links usable without JavaScript and with blocked storage.
@@ -78,24 +86,33 @@
     }
     return 'en';
   }
-  function homeRedirect(href, saved, languages, language, navigationType) {
+  function isHome(url) { return url.pathname === '/' || url.pathname === '/index.html'; }
+  // Browser language never redirects: crawlers render in English and would lose the Korean home.
+  function homeRedirect(href, saved, referrer, navigationType) {
     var url = new URL(href);
-    if (url.pathname !== '/' && url.pathname !== '/index.html') return null;
-    var explicit = url.searchParams.get('lang');
-    var chosen = explicit === 'ko' || explicit === 'en' ? explicit :
-      (saved === 'ko' || saved === 'en' ? saved : preferredLanguage(languages, language));
     // Never replace a page restored by the Back/Forward buttons.
-    if (chosen !== 'en' || navigationType === 'back_forward') return null;
+    if (!isHome(url) || navigationType === 'back_forward') return null;
+    var explicit = url.searchParams.get('lang');
+    if (explicit !== 'en') {
+      if (explicit === 'ko' || saved !== 'en') return null;
+      // A home link on a Korean page means the Korean home, even with a saved English choice.
+      try { if (new URL(referrer).origin === url.origin) return null; } catch (_) { /* No referrer. */ }
+    }
     url.pathname = '/en/'; url.searchParams.delete('lang');
     return url.href;
+  }
+  function suggestEnglish(href, saved, languages, language) {
+    var url = new URL(href);
+    return isHome(url) && !url.searchParams.get('lang') && saved !== 'ko' && saved !== 'en' &&
+      preferredLanguage(languages, language) === 'en';
   }
   function switchURL(counterpart, current, hash) {
     var from = new URL(current), to = new URL(counterpart, from);
     to.search = from.search;
     to.searchParams.delete('lang');
-    if (to.pathname === '/' || to.pathname === '/index.html') to.searchParams.set('lang', 'ko');
     to.hash = hash === undefined ? from.hash : hash;
     return to.href;
   }
-  return { preferredLanguage: preferredLanguage, homeRedirect: homeRedirect, switchURL: switchURL };
+  return { preferredLanguage: preferredLanguage, homeRedirect: homeRedirect,
+    suggestEnglish: suggestEnglish, switchURL: switchURL };
 });

@@ -77,11 +77,13 @@ python3 -m http.server 8074 --bind 127.0.0.1
 
 검색용 요약은 글의 실제 결론과 사례를 담고, 개별 글의 description·OG·Twitter·BlogPosting과 목록 카드·ItemList에 함께 반영한다. 001–004의 사이트용 요약은 원고 frontmatter와 다를 수 있으므로 재가져오기로 덮어쓰지 않는다. 005의 승인된 도입 요약과 상세 검색 설명은 각각 유지한다. 원문 본문·제목·게시일은 보존하며, 본문에서 이전 글을 언급하면 해당 Insights 정식 주소에 연결한다.
 
+글 본문이 끝난 뒤 `함께 읽기` 앞에는 상담 안내(`service-title`)를 두고 관련 서비스 페이지와 상담 예약으로 연결한다. 원문에는 없는 사이트 전용 영역이므로 재가져오기 후 유지한다.
+
 글에는 작성 주체인 알렉스소프트의 소개 링크와 게시일·수정일을 표시한다. BlogPosting의 author는 Organization으로 이름과 홈페이지를 명시하고, WebPage·BreadcrumbList·Insights 목록을 서로 연결한다. 실제 편집일만 `dateModified`와 사이트맵의 `lastmod`에 기록한다. 글을 읽는 데 JavaScript가 필요하지 않아야 한다.
 
 005의 본문 이미지 3장은 `images/website-{owner,workflow,ownership}.webp`에 원본 바이트 그대로 보관한다. 대표 이미지는 우선 로딩하고 나머지는 지연 로딩하며, 실제 크기와 기존 대체 텍스트·AI 삽화 출처를 유지한다. BlogPosting의 image에는 실제 본문 대표 이미지 주소를, 사이트맵에는 본문에 표시하는 이미지 3개 주소를 사용한다. OG 공유 이미지는 기존 `og.jpg`를 유지한다. 교육자료를 재가져오면 이 외부 이미지 주소와 작성자·날짜·검색 미리보기 메타, 승인된 글꼴을 다시 확인한다.
 
-`robots.txt`는 Googlebot·Bingbot·OAI-SearchBot·PerplexityBot을 포함한 검색 크롤러에 Insights 수집을 허용한다. 봇별 중복 규칙을 추가하거나 학습용 봇 정책을 임의로 바꾸지 않는다. `llms.txt`는 보조 안내이며 Google 검색·AI 검색 노출의 필수 파일이 아니다. 수집 허용·정상 HTTP 응답·구조화 데이터 유효성과 실제 색인·AI 인용 성과는 구분한다.
+`robots.txt`는 Googlebot·Bingbot·OAI-SearchBot·PerplexityBot을 포함한 검색 크롤러에 Insights 수집을 허용한다. 봇별 중복 규칙을 추가하거나 학습용 봇 정책을 임의로 바꾸지 않는다. `concept-02`–`concept-04`는 페이지의 `noindex`로 검색에서 제외하며, 수집기가 이 값을 읽을 수 있도록 `robots.txt`에서 막지 않는다. `llms.txt`는 보조 안내이며 Google 검색·AI 검색 노출의 필수 파일이 아니다. 수집 허용·정상 HTTP 응답·구조화 데이터 유효성과 실제 색인·AI 인용 성과는 구분한다.
 
 이전 `/learn/ai-business-website/slides.html` 주소는 현재 `/insights/ai-business-website/slides.html`로 즉시 이동한다. GitHub Pages의 정적 호스팅에 맞춰 0초 meta refresh와 목적지 canonical을 사용하며, 이전 주소는 사이트맵에 넣지 않는다.
 

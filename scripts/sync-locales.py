@@ -5,8 +5,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://alexsoft.co.kr'
-VERSION = 'bilingual-1'
-CSS_VERSION = '20270101'
+VERSION = 'bilingual-2'
+CSS_VERSION = '20270102'
 PAGES = ['index.html', 'diagnosis/index.html', 'healthcare/index.html', 'brand-website/index.html',
          'e-invoicing/index.html', 'work/index.html', 'insights/index.html']
 PAGES += sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / 'insights').glob('*/index.html'))
@@ -19,7 +19,6 @@ def route(path):
 
 def language_links(path, lang):
     ko, en = route(path), route('en/' + path)
-    if ko == '/': ko = '/?lang=ko'
     label = '언어 선택' if lang == 'ko' else 'Language'
     return ('<div class="language-switch" role="group" aria-label="' + label + '">' +
             ''.join('<a href="' + url + '" data-language="' + code + '" lang="' + code +
@@ -56,10 +55,9 @@ def sync(path, lang):
         # This historical URL remains an external redirect, labelled in both languages.
         file.write_text(s); return
     s = re.sub(r'<link\b[^>]*\brel="(?:canonical|alternate)"[^>]*>\s*', '', s)
-    ko_explicit = ko + '?lang=ko' if path == 'index.html' else ko
     meta = f'<link rel="canonical" href="{page_url}">\n'
     meta += ''.join(f'  <link rel="alternate" hreflang="{code}" href="{url}">\n'
-                    for code, url in [('ko', ko_explicit), ('en', en), ('x-default', BASE + '/' if path == 'index.html' else en)])
+                    for code, url in [('ko', ko), ('en', en), ('x-default', en)])
     s = s.replace('</head>', '  ' + meta + '</head>')
     locale = 'en_US' if lang == 'en' else 'ko_KR'
     alt_locale = 'ko_KR' if lang == 'en' else 'en_US'
@@ -68,7 +66,7 @@ def sync(path, lang):
     s = re.sub(r'(<meta property="og:url" content=")[^"]+', lambda m: m[1] + page_url, s)
     s = re.sub(r'<script\s+src="/assets/ink.js[^\"]*"[^>]*></script>\s*', '', s)
     s = re.sub(r'<script\s+src="/assets/analytics.js[^\"]*"[^>]*></script>\s*', '', s)
-    # Run before body parsing so general-home selection does not flash the wrong language.
+    # Run before body parsing so a saved English choice does not flash the Korean home.
     s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  <script src="/assets/ink.js?v=' + VERSION + '"></script>\n  <script src="/assets/analytics.js?v=2" defer></script>', 1)
     s = re.sub(r'/assets/ink.css(?:\?v=[^\"]+)?', '/assets/ink.css?v=' + CSS_VERSION, s)
     s = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)',
@@ -83,9 +81,8 @@ def sync(path, lang):
                       'name': title, 'inLanguage': lang}
             if description: schema['description'] = html.unescape(description[1])
             s = s.replace('</head>', '<script type="application/ld+json">\n' + json.dumps(schema, ensure_ascii=False, indent=2) + '\n</script>\n</head>')
-    # Explicit Korean home links are robust when storage access fails.
-    if lang == 'ko':
-        s = re.sub(r'(<a\b[^>]*href=")/(#[^\"]*)?"', lambda m: m[1] + '/?lang=ko' + (m[2] or '') + '"', s)
+    # Link to the canonical Korean home; /?lang=ko stays valid only for old external links.
+    s = re.sub(r'(<a\b[^>]*href=")/\?lang=ko(#[^\"]*)?"', lambda m: m[1] + '/' + (m[2] or '') + '"', s)
     if lang == 'en':
         # Translate company-page links only. Keep app/assets/external URLs untouched.
         def english_link(m):

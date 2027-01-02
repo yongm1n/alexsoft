@@ -61,4 +61,4 @@
 - [Projects and experience](https://alexsoft.co.kr/en/work/)
 - [Insights and full articles](https://alexsoft.co.kr/en/insights/)
 
-English company pages mirror the Korean pages. Busan in View, Geoje in View and external websites retain their own interface languages. The general home uses a saved manual preference, then browser language priorities; /?lang=ko and /en/ are explicit home language URLs.
+English company pages mirror the Korean pages. Busan in View, Geoje in View and external websites retain their own interface languages. https://alexsoft.co.kr/ is the Korean home and https://alexsoft.co.kr/en/ is the English home.

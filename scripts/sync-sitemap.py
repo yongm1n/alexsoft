@@ -51,8 +51,7 @@ def alternates(entry, path):
         entry.remove(old)
     ko = locales.BASE + locales.route(path)
     en = locales.BASE + locales.route('en/' + path)
-    values = [('ko', ko + ('?lang=ko' if path == 'index.html' else '')),
-              ('en', en), ('x-default', locales.BASE + '/' if path == 'index.html' else en)]
+    values = [('ko', ko), ('en', en), ('x-default', en)]
     for position, (lang, url) in enumerate(values, start=1):
         entry.insert(position, ET.Element(tag('link', 'xhtml'), {
             'rel': 'alternate', 'hreflang': lang, 'href': url,

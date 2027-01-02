@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <script src="/assets/ink.js?v=bilingual-1"></script>
+  <script src="/assets/ink.js?v=bilingual-2"></script>
   <script src="/assets/analytics.js?v=2" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="ChatGPT 데스크톱 앱의 Codex로 컴퓨터와 휴대전화에서 보기 좋은 작은 홍보용 웹사이트를 만들고, GitHub 공개 저장소와 GitHub Pages로 공개·수정하고 검색 등록의 기초를 안내합니다.">
@@ -215,6 +215,8 @@ header.top .language-switch{display:flex;gap:6px;font-size:13px;line-height:1.5;
 header.top .main-nav a,header.top .language-switch a{display:inline-flex;justify-content:center;align-items:center;min-width:44px;min-height:44px;padding:0;text-decoration:none}
 header.top .main-nav a.cta,header.top .main-nav a[aria-current="page"]{border-bottom:0;text-decoration:underline;text-decoration-color:var(--cobalt,#2456E4);text-underline-offset:6px}
 header.top .language-switch a[aria-current="true"]{color:var(--ink,#17191D);font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.language-hint{margin:0;text-align:center;font-size:14px;line-height:1.5;border-bottom:1px solid var(--rule-soft,#EAE7E0)}
+.language-hint a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:4px}
 @media(max-width:900px){
  header.top .shell{gap:0 12px;grid-template-columns:minmax(0,1fr) auto;padding-top:4px;padding-bottom:2px}
  header.top .language-switch{grid-column:2;grid-row:1;border:0;padding-left:0}
@@ -245,16 +247,16 @@ footer.site .biz{width:100%;font-size:13px;line-height:1.8;color:rgba(255,255,25
   <header class="top">
     <a class="skip" href="#main">본문으로 건너뛰기</a>
     <div class="shell">
-      <a class="mark" href="/?lang=ko" aria-label="알렉스소프트 홈">
+      <a class="mark" href="/" aria-label="알렉스소프트 홈">
         <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#17191D"/><path fill="#FAF8F4" fill-rule="evenodd" d="M32 7 59 56H5L32 7Zm0 19L22.5 42l6.6 4.8V56h5.8v-9.2l6.6-4.8L32 26Z"/><circle cx="32" cy="40" r="3.7" fill="#4B78FF"/></svg>
         ALEXSOFT
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
         <a href="/work/">프로젝트</a>
         <a href="/insights/">인사이트</a>
-        <a href="/?lang=ko#services">서비스</a>
-        <a href="/?lang=ko#about">회사소개</a>
-        <a class="cta" href="/?lang=ko#start">문의</a>
+        <a href="/#services">서비스</a>
+        <a href="/#about">회사소개</a>
+        <a class="cta" href="/#start">문의</a>
       </nav>
       <div class="language-switch" role="group" aria-label="언어 선택"><a href="/insights/ai-business-website/" data-language="ko" lang="ko" hreflang="ko" aria-current="true">한국어</a><a href="/en/insights/ai-business-website/" data-language="en" lang="en" hreflang="en">English</a></div>
     </div>
@@ -269,7 +271,7 @@ footer.site .biz{width:100%;font-size:13px;line-height:1.8;color:rgba(255,255,25
       <p class="eyebrow">작은 사업의 첫 홈페이지</p>
       <h1 id="page-title">ChatGPT로 하루 만에<br>홍보용 웹사이트 만들고<br>무료로 운영하기</h1>
       <p class="dek">작은 가게의 첫 홈페이지를 직접 만들고, GitHub Pages 기본 주소로 별도 호스팅 비용 없이 운영하는 과정을 담았습니다.</p>
-      <p class="meta">글 · <a href="/?lang=ko#about" rel="author">알렉스소프트(ALEXSOFT)</a> · 25년 넘게 소프트웨어를 만들어 온 사람의 관찰<br>게시 <time datetime="2026-09-10">2026-09-10</time> · 수정 <time datetime="2026-09-13">2026-09-13</time></p>
+      <p class="meta">글 · <a href="/#about" rel="author">알렉스소프트(ALEXSOFT)</a> · 25년 넘게 소프트웨어를 만들어 온 사람의 관찰<br>게시 <time datetime="2026-09-10">2026-09-10</time> · 수정 <time datetime="2026-09-13">2026-09-13</time></p>
       <figure class="hero-image">
         <img src="images/website-owner.webp" alt="작은 가게의 주인이 노트북으로 자신의 가게 소개 화면을 살펴보는 모습" data-source="../images/publish/website-owner.webp" width="1672" height="941" loading="eager" fetchpriority="high">
         <figcaption>AI로 만든 삽화입니다. 실제 가게나 인물을 재현한 이미지는 아닙니다.</figcaption>
@@ -597,6 +599,11 @@ Google Search Console과 네이버 서치어드바이저의 최신 공식 안내
 </ul>
           <p class="source-date">GitHub Pages 관련 자료 확인일 2026.09.10 · 읽기 자료</p>
         </section>
+        <section class="sources" aria-labelledby="service-title">
+          <h2 id="service-title">제작 의뢰 안내</h2>
+          <p>홈페이지를 직접 만들기보다 제작을 맡기고 싶다면 진행 방식과 제작 사례를 먼저 확인하고, 20분 무료 상담에서 원하는 방향을 들려주세요.</p>
+          <p><a href="/brand-website/">브랜드 웹사이트 제작 서비스 <span aria-hidden="true">→</span></a> · <a href="https://cal.com/alexsoft-hq/consultation" target="_blank" rel="noopener noreferrer">20분 상담 예약 <span aria-hidden="true">↗</span></a></p>
+        </section>
         <section class="sources" aria-labelledby="more-insights-title">
           <h2 id="more-insights-title">함께 읽기</h2>
           <p><a href="/insights/automation-without-new-system/">업무자동화, 꼭 새로운 프로그램을 개발해야 할까?</a></p>
@@ -633,7 +640,7 @@ Google Search Console과 네이버 서치어드바이저의 최신 공식 안내
   </script>
   <footer class="site">
     <div class="shell">
-      <a class="mark" href="/?lang=ko"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#FAF8F4"/><path fill="#17191D" fill-rule="evenodd" d="M32 7 59 56H5L32 7Zm0 19L22.5 42l6.6 4.8V56h5.8v-9.2l6.6-4.8L32 26Z"/><circle cx="32" cy="40" r="3.7" fill="#4B78FF"/></svg>ALEXSOFT</a>
+      <a class="mark" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#FAF8F4"/><path fill="#17191D" fill-rule="evenodd" d="M32 7 59 56H5L32 7Zm0 19L22.5 42l6.6 4.8V56h5.8v-9.2l6.6-4.8L32 26Z"/><circle cx="32" cy="40" r="3.7" fill="#4B78FF"/></svg>ALEXSOFT</a>
       <nav aria-label="바닥글 메뉴"><a href="/diagnosis/">아키텍처 설계·개발</a><a href="/e-invoicing/">e-invoicing이란</a><a href="/healthcare/">의료정보 시스템</a><a href="/brand-website/">브랜드 웹사이트</a><a href="/work/">사례</a><a href="/insights/">인사이트</a><a href="mailto:contact@alexsoft.co.kr">이메일</a><a href="tel:+821065480292">전화 010-6548-0292</a></nav>
       <div class="channels"><span class="mono">CHANNELS</span><a href="https://blog.naver.com/alex-soft" target="_blank" rel="noopener">Naver Blog ↗</a><a href="https://www.instagram.com/alexsoft.co.kr" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://github.com/alexsoft-hq" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       <p class="biz" data-nosnippet>상호 알렉스소프트(ALEXSOFT) · 대표 이용민 · 사업자등록번호 212-64-01036 · 사업장 부산광역시 수영구 광안해변로15번길 10 · © <span data-year>2026</span> ALEXSOFT</p>
